@@ -1,3 +1,4 @@
 node_modules/
 out/
+commit-lite-out/
 .DS_Store
