@@ -10,7 +10,10 @@
 
 Commit Craft Lite is a free agent skill on Agensi — one-click install for Claude Code and other AI agents:
 
-**👉 https://www.agensi.io/creators/masboyalexandria**
+**👉 https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria**
+
+Links to Agensi on this page are affiliate links — if you join through them, I earn a commission on purchases for 6 months at no extra cost to you.
+
 
 *(The direct listing link will be added here as soon as the listing finishes review. This repo contains the full skill source — clone it and run it today.)*
 
@@ -71,7 +74,7 @@ Type inference is heuristic (paths, exports, and churn suggest intent; they can'
 
 ## Pro version: Release Pack Pro ($12.99)
 
-One commit message is the start of a release, not the whole job. When you need the full pack — splitting a branch into a clean commit series, the PR description, the changelog entry, and the semver bump computed from your breaking changes — that's **Release Pack Pro**, the paid companion to this skill. Find it on the creator profile: https://www.agensi.io/creators/masboyalexandria
+One commit message is the start of a release, not the whole job. When you need the full pack — splitting a branch into a clean commit series, the PR description, the changelog entry, and the semver bump computed from your breaking changes — that's **Release Pack Pro**, the paid companion to this skill. Find it on the creator profile: https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria
 
 ## License
 
