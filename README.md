@@ -33,18 +33,18 @@ Every bullet names a real file and its churn; nothing describes a change the dif
 git clone https://github.com/masboyalexandria/commit-craft-lite.git
 cd commit-craft-lite
 
-node scripts/commit.mjs changes.diff          # from a diff file
-node scripts/commit.mjs --repo /path/to/repo  # read-only git diff of a repo
-git diff | node scripts/commit.mjs -          # from stdin
+node skills/commit-craft-lite/scripts/commit.mjs changes.diff          # from a diff file
+node skills/commit-craft-lite/scripts/commit.mjs --repo /path/to/repo  # read-only git diff of a repo
+git diff | node skills/commit-craft-lite/scripts/commit.mjs -          # from stdin
 ```
 
 Writes `commit.json` for tooling. Same diff in, same candidates out.
 
-To use it as an agent skill, load `SKILL.md` into your agent (Claude Code and other `SKILL.md`-compatible agents).
+To use it as an agent skill, load `skills/commit-craft-lite/SKILL.md` into your agent (Claude Code and other `SKILL.md`-compatible agents).
 
 ## Real example results
 
-The bundled demo diff is a realistic mixed change to a small cart library: a new coupon module, a negative-quantity guard, a renamed export, tests, a zod bump, README. Verbatim output of `node scripts/commit.mjs examples/demo.diff`:
+The bundled demo diff is a realistic mixed change to a small cart library: a new coupon module, a negative-quantity guard, a renamed export, tests, a zod bump, README. Verbatim output of `node skills/commit-craft-lite/scripts/commit.mjs skills/commit-craft-lite/examples/demo.diff`:
 
 ```text
 Commit Craft Lite — examples/demo.diff
@@ -63,7 +63,7 @@ BREAKING CHANGE: `calcTotal` was renamed to `calculateTotal` in src/cart/pricing
 Why: feat(cart) because 1 new code file(s) exporting calculateTotal, applyCoupon, validateCoupon.
 ```
 
-Candidate 2 is a `fix(cart)` reading (the negative-quantity guard), candidate 3 a `refactor(cart)` alternative — each labeled with the evidence that would make it the right pick. The run also produces a four-way split suggestion (feat / test / build(deps) / docs). Full output: [`examples/example-output.md`](examples/example-output.md).
+Candidate 2 is a `fix(cart)` reading (the negative-quantity guard), candidate 3 a `refactor(cart)` alternative — each labeled with the evidence that would make it the right pick. The run also produces a four-way split suggestion (feat / test / build(deps) / docs). Full output: [`skills/commit-craft-lite/examples/example-output.md`](skills/commit-craft-lite/examples/example-output.md).
 
 ## Honest limits
 
