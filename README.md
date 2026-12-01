@@ -1,6 +1,6 @@
 <img src="logo.png" width="120" alt="Commit Craft Lite logo">
 
-# Commit Craft Lite — Conventional Commits from Your Diff
+# Git Commit Writer — Conventional Commits from Your Diff
 
 **Paste a diff, get three ranked conventional-commit messages with reasoning — plus breaking-change detection and a split suggestion when one diff is really three commits. Free, one command, no API key.**
 
@@ -8,18 +8,18 @@
 
 ## Get it on Agensi (free)
 
-Commit Craft Lite is a free agent skill on Agensi — one-click install for Claude Code and other AI agents:
+Git Commit Writer is a free agent skill on Agensi — one-click install for Claude Code and other AI agents:
 
-**👉 https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria**
+**👉 https://www.agensi.io/r/MASBOY?to=/skills/git-commit-writer-conventional-commits-from-your-diff**
 
 Links to Agensi on this page are affiliate links — if you join through them, I earn a commission on purchases for 6 months at no extra cost to you.
 
 
-*(The direct listing link will be added here as soon as the listing finishes review. This repo contains the full skill source — clone it and run it today.)*
+*(This repo contains the full skill source — clone it and run it today.)*
 
 ## What it does
 
-Staring at a diff wondering what to write after `git commit -m`? Commit Craft Lite reads the actual change and drafts the message a reviewer would accept: three ranked conventional-commit candidates (`type(scope): subject` + body), each with a one-line reason citing the diff evidence behind it.
+Staring at a diff wondering what to write after `git commit -m`? Git Commit Writer reads the actual change and drafts the message a reviewer would accept: three ranked conventional-commit candidates (`type(scope): subject` + body), each with a one-line reason citing the diff evidence behind it.
 
 It works from the diff itself, not vibes: files grouped by area for the scope, new files and exports signal `feat`, new guards and error handling signal `fix`, dependency manifests become `build(deps): bump zod ^3.22.0 -> ^3.23.8`, docs-only diffs become `docs`. Candidate 1 is the best-supported reading; candidates 2–3 are the plausible alternatives, labeled with what would make each the right pick — because intent can't be proven from a diff, and this skill says so instead of pretending.
 
@@ -72,9 +72,9 @@ Candidate 2 is a `fix(cart)` reading (the negative-quantity guard), candidate 3 
 
 Type inference is heuristic (paths, exports, and churn suggest intent; they can't prove it), and breaking detection is name-level — an incompatible signature change under a kept name needs your eye. Subjects are drafted from file/export names; polish the wording before committing.
 
-## Pro version: Release Pack Pro ($12.99)
+## Pro version: Release Pack ($12.99)
 
-One commit message is the start of a release, not the whole job. When you need the full pack — splitting a branch into a clean commit series, the PR description, the changelog entry, and the semver bump computed from your breaking changes — that's **Release Pack Pro**, the paid companion to this skill. Find it on the creator profile: https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria
+One commit message is the start of a release, not the whole job. When you need the full pack — splitting a branch into a clean commit series, the PR description, the changelog entry, and the semver bump computed from your breaking changes — that's **Release Pack**, the paid companion to this skill. Get it on Agensi: https://www.agensi.io/r/MASBOY?to=/skills/release-pack-changelog-version-bump-and-notes-in-one-go
 
 ## License
 
