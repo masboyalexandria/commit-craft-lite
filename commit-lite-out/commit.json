@@ -1,0 +1,206 @@
+{
+  "tool": "Commit Craft Lite",
+  "source": "examples/demo.diff",
+  "analysis": {
+    "filesChanged": 5,
+    "additions": 53,
+    "deletions": 5,
+    "newFiles": [
+      "src/cart/coupon.ts"
+    ],
+    "deletedFiles": [],
+    "renamedFiles": [],
+    "areas": [
+      {
+        "area": "cart",
+        "churn": 29
+      },
+      {
+        "area": "tests",
+        "churn": 18
+      },
+      {
+        "area": "docs",
+        "churn": 9
+      },
+      {
+        "area": "deps",
+        "churn": 2
+      }
+    ],
+    "primaryArea": "cart",
+    "testFiles": [
+      "test/cart/pricing.test.ts"
+    ],
+    "testRatio": 0.2,
+    "docsOnly": false,
+    "newExports": [
+      "calculateTotal",
+      "applyCoupon",
+      "validateCoupon",
+      "isCouponExpired"
+    ],
+    "lostExports": [
+      "calcTotal"
+    ],
+    "exportRenames": [
+      {
+        "file": "src/cart/pricing.ts",
+        "from": "calcTotal",
+        "to": "calculateTotal"
+      }
+    ],
+    "dependencyChanges": [
+      {
+        "name": "zod",
+        "from": "^3.22.0",
+        "to": "^3.23.8"
+      }
+    ],
+    "breaking": true,
+    "fixSignals": [
+      "if (item.qty < 0) {",
+      "throw new Error(`invalid quantity for ${item.sku}: ${item.qty}`);",
+      "if (percentOff < 0 || percentOff > 100) {",
+      "throw new Error(`coupon percent out of range: ${percentOff}`);"
+    ],
+    "perFile": [
+      {
+        "path": "src/cart/pricing.ts",
+        "additions": 14,
+        "deletions": 2,
+        "isNew": false,
+        "isDeleted": false,
+        "isRename": false,
+        "area": "cart"
+      },
+      {
+        "path": "src/cart/coupon.ts",
+        "additions": 13,
+        "deletions": 0,
+        "isNew": true,
+        "isDeleted": false,
+        "isRename": false,
+        "area": "cart"
+      },
+      {
+        "path": "test/cart/pricing.test.ts",
+        "additions": 16,
+        "deletions": 2,
+        "isNew": false,
+        "isDeleted": false,
+        "isRename": false,
+        "area": "cart"
+      },
+      {
+        "path": "package.json",
+        "additions": 1,
+        "deletions": 1,
+        "isNew": false,
+        "isDeleted": false,
+        "isRename": false,
+        "area": "package"
+      },
+      {
+        "path": "README.md",
+        "additions": 9,
+        "deletions": 0,
+        "isNew": false,
+        "isDeleted": false,
+        "isRename": false,
+        "area": "readme"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "type": "feat",
+      "scope": "cart",
+      "breaking": true,
+      "header": "feat(cart)!: add validate coupon",
+      "body": [
+        "add src/cart/coupon.ts (+13)",
+        "update src/cart/pricing.ts (+14/-2)",
+        "cover with tests (test/cart/pricing.test.ts)",
+        "document in README.md",
+        "bump zod ^3.22.0 -> ^3.23.8"
+      ],
+      "breakingFooter": [
+        "BREAKING CHANGE: `calcTotal` was renamed to `calculateTotal` in src/cart/pricing.ts; update imports accordingly."
+      ],
+      "reasoning": "feat(cart) because 1 new code file(s) exporting calculateTotal, applyCoupon, validateCoupon.",
+      "full": "feat(cart)!: add validate coupon\n\n- add src/cart/coupon.ts (+13)\n- update src/cart/pricing.ts (+14/-2)\n- cover with tests (test/cart/pricing.test.ts)\n- document in README.md\n- bump zod ^3.22.0 -> ^3.23.8\n\nBREAKING CHANGE: `calcTotal` was renamed to `calculateTotal` in src/cart/pricing.ts; update imports accordingly."
+    },
+    {
+      "rank": 2,
+      "type": "fix",
+      "scope": "cart",
+      "breaking": false,
+      "header": "fix(cart): fix cart handling",
+      "body": [
+        "add src/cart/coupon.ts (+13)",
+        "update src/cart/pricing.ts (+14/-2)",
+        "cover with tests (test/cart/pricing.test.ts)",
+        "document in README.md",
+        "bump zod ^3.22.0 -> ^3.23.8"
+      ],
+      "breakingFooter": [],
+      "reasoning": "fix(cart) because fix signals in the diff (guard/error-handling lines, e.g. \"if (item.qty < 0) {\").",
+      "full": "fix(cart): fix cart handling\n\n- add src/cart/coupon.ts (+13)\n- update src/cart/pricing.ts (+14/-2)\n- cover with tests (test/cart/pricing.test.ts)\n- document in README.md\n- bump zod ^3.22.0 -> ^3.23.8"
+    },
+    {
+      "rank": 3,
+      "type": "refactor",
+      "scope": "cart",
+      "breaking": false,
+      "header": "refactor(cart): refactor cart",
+      "body": [
+        "add src/cart/coupon.ts (+13)",
+        "update src/cart/pricing.ts (+14/-2)",
+        "cover with tests (test/cart/pricing.test.ts)",
+        "document in README.md",
+        "bump zod ^3.22.0 -> ^3.23.8"
+      ],
+      "breakingFooter": [],
+      "reasoning": "refactor(cart) because alternative if behavior is unchanged and only structure moved.",
+      "full": "refactor(cart): refactor cart\n\n- add src/cart/coupon.ts (+13)\n- update src/cart/pricing.ts (+14/-2)\n- cover with tests (test/cart/pricing.test.ts)\n- document in README.md\n- bump zod ^3.22.0 -> ^3.23.8"
+    }
+  ],
+  "splitSuggestion": {
+    "recommended": true,
+    "reason": "the diff mixes distinct concerns; smaller commits review faster and revert cleanly",
+    "groups": [
+      {
+        "label": "feat(cart): cart changes",
+        "files": [
+          "src/cart/pricing.ts",
+          "src/cart/coupon.ts"
+        ]
+      },
+      {
+        "label": "test: add/update tests",
+        "files": [
+          "test/cart/pricing.test.ts"
+        ]
+      },
+      {
+        "label": "build(deps): update dependencies",
+        "files": [
+          "package.json"
+        ]
+      },
+      {
+        "label": "docs: update documentation",
+        "files": [
+          "README.md"
+        ]
+      }
+    ]
+  },
+  "honestLimits": [
+    "Type/scope inference is heuristic: it reads paths, exports, and churn — it cannot know intent. Candidate 1 is the best-supported reading; the alternatives are labeled as such.",
+    "Breaking detection covers removed/renamed exports and deleted modules; signature changes inside a kept export name need a human eye.",
+    "Subjects are drafted from file/export names — polish the wording before committing."
+  ]
+}

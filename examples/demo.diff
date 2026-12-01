@@ -1,0 +1,105 @@
+diff --git a/src/cart/pricing.ts b/src/cart/pricing.ts
+--- a/src/cart/pricing.ts
++++ b/src/cart/pricing.ts
+@@ -12,14 +12,26 @@ export interface CartItem {
+   qty: number;
+ }
+ 
+-export function calcTotal(items: CartItem[]): number {
+-  return items.reduce((sum, item) => sum + item.price * item.qty, 0);
++export function calculateTotal(items: CartItem[]): number {
++  return items.reduce((sum, item) => {
++    if (item.qty < 0) {
++      throw new Error(`invalid quantity for ${item.sku}: ${item.qty}`);
++    }
++    return sum + item.price * item.qty;
++  }, 0);
++}
++
++export function applyCoupon(total: number, percentOff: number): number {
++  if (percentOff < 0 || percentOff > 100) {
++    throw new Error(`coupon percent out of range: ${percentOff}`);
++  }
++  return Math.round(total * (1 - percentOff / 100));
+ }
+ 
+ export function formatPrice(cents: number): string {
+   return `$${(cents / 100).toFixed(2)}`;
+ }
+diff --git a/src/cart/coupon.ts b/src/cart/coupon.ts
+new file mode 100644
+--- /dev/null
++++ b/src/cart/coupon.ts
+@@ -0,0 +1,18 @@
++const KNOWN_COUPONS: Record<string, number> = {
++  WELCOME10: 10,
++  STUDENT25: 25,
++};
++
++export function validateCoupon(code: string): number | null {
++  const normalized = code.trim().toUpperCase();
++  return KNOWN_COUPONS[normalized] ?? null;
++}
++
++export function isCouponExpired(expiresAt: Date, now: Date = new Date()): boolean {
++  return expiresAt.getTime() < now.getTime();
++}
+diff --git a/test/cart/pricing.test.ts b/test/cart/pricing.test.ts
+--- a/test/cart/pricing.test.ts
++++ b/test/cart/pricing.test.ts
+@@ -1,12 +1,24 @@
+-import { calcTotal } from "../../src/cart/pricing";
++import { calculateTotal, applyCoupon } from "../../src/cart/pricing";
++import { validateCoupon } from "../../src/cart/coupon";
+ 
+ describe("cart pricing", () => {
+   it("sums item prices", () => {
+-    expect(calcTotal([{ sku: "a", price: 100, qty: 2 }])).toBe(200);
++    expect(calculateTotal([{ sku: "a", price: 100, qty: 2 }])).toBe(200);
++  });
++
++  it("rejects negative quantities", () => {
++    expect(() => calculateTotal([{ sku: "a", price: 100, qty: -1 }])).toThrow();
++  });
++
++  it("applies a coupon percent", () => {
++    expect(applyCoupon(1000, 10)).toBe(900);
++  });
++
++  it("validates known coupon codes", () => {
++    expect(validateCoupon("welcome10")).toBe(10);
++    expect(validateCoupon("nope")).toBeNull();
+   });
+ });
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+   "scripts": {
+     "test": "vitest run"
+   },
+   "dependencies": {
+-    "zod": "^3.22.0"
++    "zod": "^3.23.8"
+   },
+   "devDependencies": {
+     "vitest": "^1.6.0"
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -20,6 +20,14 @@ const total = calcTotal(items);
+ console.log(formatPrice(total));
+ ```
+ 
++## Coupons
++
++Validate a coupon code and apply its discount:
++
++```ts
++const percent = validateCoupon("WELCOME10"); // 10
++const discounted = percent ? applyCoupon(total, percent) : total;
++```
++
+ ## API
+ 
+ - `calcTotal(items)` — sum of price × qty, in cents.
