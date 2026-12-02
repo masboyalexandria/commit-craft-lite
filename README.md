@@ -6,16 +6,16 @@
 
 **Free · Zero dependencies · Node 22+ · Deterministic**
 
-## Get it on Agensi (free)
+## Run it free on Agensi
 
-Git Commit Writer is a free agent skill on Agensi — one-click install for Claude Code and other AI agents:
+**Run it free on Agensi: https://www.agensi.io/skills/git-commit-writer-conventional-commits-from-your-diff**
 
-**👉 https://www.agensi.io/r/MASBOY?to=/skills/git-commit-writer-conventional-commits-from-your-diff**
+Git Commit Writer is a free agent skill on Agensi. Connect your AI agent to Agensi once via MCP, then ask your agent to run Git Commit Writer — no local install needed.
 
-Links to Agensi on this page are affiliate links — if you join through them, I earn a commission on purchases for 6 months at no extra cost to you.
+Affiliate link to the same listing: https://www.agensi.io/r/MASBOY?to=/skills/git-commit-writer-conventional-commits-from-your-diff
+Affiliate link — I earn a share if you buy through it. Links to Agensi on this page are affiliate links — if you join through them, I earn a commission on purchases for 6 months at no extra cost to you.
 
-
-*(This repo contains the full skill source — clone it and run it today.)*
+*(This repo is the public demo/showcase. To run the skill with your agent, use the Agensi listing above; the tool below also runs standalone from this repo.)*
 
 ## What it does
 
@@ -29,6 +29,20 @@ Two things most commit helpers skip:
 - **Split suggestions** — when one diff mixes a feature, a dependency bump, and docs, you get the commit grouping with draft headers, so each commit reviews and reverts cleanly.
 
 Every bullet names a real file and its churn; nothing describes a change the diff doesn't contain. An empty diff is reported as empty.
+
+## Install as an agent skill
+
+```sh
+npx skills add masboyalexandria/commit-craft-lite
+```
+
+Or with the GitHub CLI:
+
+```sh
+gh skill install masboyalexandria/commit-craft-lite
+```
+
+Prefer zero setup? Run it free on Agensi instead — see the link at the top.
 
 ## Quick start
 

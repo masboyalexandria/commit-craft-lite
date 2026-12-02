@@ -1,6 +1,6 @@
 ---
 name: commit-craft-lite
-description: Turn a real diff into ranked conventional-commit candidates with reasoning, breaking-change detection, and split suggestions. Use when writing a commit message from a diff.
+description: "Turn a real diff into ranked conventional-commit candidates with reasoning, breaking-change detection, and split suggestions. Use when writing a commit message from a diff."
 license: MIT
 ---
 
